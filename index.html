@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>George Varughese · IT Support Technician · RLS Application (26001266)</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0a;
+    --bg: #f5f6fa;
+    --accent: #1F3864;
+    --accent2: #14255c;
+    --rls-navy: #1F3864;
+    --rls-dark: #0d1f3c;
+    --rls-mid: #2d4a7a;
+    --rls-gold: #C8A951;
+    --rls-light: #d5e0f5;
+    --rls-sky: #eef2fb;
+    --muted: #6b6560;
+    --rule: #d4cfc9;
+    --card: #e8ecf5;
+    --code: #0a0a0a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Syne', sans-serif; background: var(--bg); color: var(--ink); overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--rls-dark);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 50px; height: 52px;
+  }
+  .nav-logo { font-family: 'DM Mono', monospace; font-size: 0.75rem; letter-spacing: 0.1em; color: #fff; text-transform: uppercase; }
+  .nav-logo span { color: var(--rls-gold); }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: #9ca3af; text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--rls-gold); }
+
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    justify-content: flex-end; padding: 0 50px 70px;
+    position: relative; overflow: hidden;
+    background: var(--rls-dark);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(200,169,81,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(200,169,81,0.05) 1px, transparent 1px);
+    background-size: 48px 48px; opacity: 0.8;
+  }
+  .hero-ticker {
+    position: absolute; top: 52px; left: 0; right: 0;
+    background: var(--rls-gold); padding: 8px 0;
+    overflow: hidden; white-space: nowrap;
+  }
+  .hero-ticker-inner {
+    display: inline-block; animation: ticker 36s linear infinite;
+    font-family: 'DM Mono', monospace; font-size: 0.7rem;
+    letter-spacing: 0.12em; color: var(--rls-dark); text-transform: uppercase;
+  }
+  @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .hero-content { position: relative; z-index: 2; }
+  .hero-kicker { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--rls-gold); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 20px; }
+  .hero h1 { font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 0.95; color: #fff; text-transform: uppercase; margin-bottom: 24px; }
+  .hero h1 em { font-style: normal; color: var(--rls-gold); }
+  .hero-meta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .hero-meta .pill { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 14px; border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.7); }
+  .hero-meta .pill.live { background: #16a34a; border-color: #16a34a; color: #fff; }
+  .hero-meta .pill.rls { background: rgba(200,169,81,0.2); border-color: var(--rls-gold); color: var(--rls-gold); }
+  .hero-meta .pill.highlight { background: rgba(200,169,81,0.15); border-color: var(--rls-gold); color: var(--rls-gold); }
+  .scroll-hint { position: absolute; bottom: 28px; right: 50px; font-family: 'DM Mono', monospace; font-size: 0.62rem; color: rgba(255,255,255,0.3); letter-spacing: 0.1em; text-transform: uppercase; writing-mode: vertical-rl; display: flex; align-items: center; gap: 8px; }
+  .scroll-hint::before { content: ''; width: 1px; height: 40px; background: rgba(200,169,81,0.4); }
+
+  .metrics { display: grid; grid-template-columns: repeat(5, 1fr); }
+  .metric-item { padding: 32px 28px; background: var(--rls-navy); border-right: 1px solid rgba(255,255,255,0.06); }
+  .metric-item:last-child { border-right: none; }
+  .metric-num { font-size: 2.8rem; font-weight: 800; color: var(--rls-gold); letter-spacing: -0.04em; margin-bottom: 6px; }
+  .metric-desc { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: rgba(255,255,255,0.6); letter-spacing: 0.05em; line-height: 1.5; text-transform: uppercase; }
+
+  .section { padding: 80px 50px; }
+  .section-label { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--rls-gold); margin-bottom: 10px; }
+  .section-title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 40px; border-bottom: 3px solid var(--rls-navy); padding-bottom: 14px; display: inline-block; }
+
+  /* RLS prestige bar */
+  .prestige-bar { background: linear-gradient(135deg, var(--rls-navy), var(--rls-dark)); padding: 28px 50px; display: flex; align-items: center; gap: 40px; flex-wrap: wrap; }
+  .prestige-bar-label { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 4px; }
+  .prestige-bar-val { font-size: 1.4rem; font-weight: 800; color: var(--rls-gold); letter-spacing: -0.03em; }
+  .prestige-divider { width: 1px; height: 48px; background: rgba(255,255,255,0.15); }
+
+  /* JD Match */
+  .jd-match { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: #1a2e50; margin-bottom: 40px; }
+  .jd-pane { background: var(--code); padding: 28px; font-family: 'DM Mono', monospace; font-size: 0.72rem; line-height: 1.9; overflow-x: auto; }
+  .jd-pane .pane-label { font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: #4b5563; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid #1f2937; }
+  .jd-pane .k { color: #93c5fd; }
+  .jd-pane .s { color: #fde68a; }
+  .jd-pane .v { color: #c8f5a0; }
+  .jd-pane .c { color: #4b5563; }
+  .jd-pane .tick { color: #4ade80; }
+
+  /* Timeline */
+  .timeline { position: relative; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--rule); }
+  .tl-item { padding-left: 28px; margin-bottom: 52px; position: relative; }
+  .tl-item::before { content: ''; position: absolute; left: -5px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--rls-navy); }
+  .tl-date { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--rls-navy); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; }
+  .tl-date-span { display: inline-block; margin-left: 10px; font-family: 'DM Mono', monospace; font-size: 0.58rem; padding: 2px 8px; background: var(--rls-navy); color: #fff; letter-spacing: 0.06em; }
+  .tl-role { font-size: 1.1rem; font-weight: 700; margin-bottom: 2px; }
+  .tl-co { font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+  .tl-dept { display: inline-block; font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.08em; padding: 3px 10px; border: 1px solid rgba(31,56,100,0.35); color: var(--rls-navy); text-transform: uppercase; margin-bottom: 14px; }
+  .tl-points { list-style: none; }
+  .tl-points li { font-size: 0.88rem; line-height: 1.6; margin-bottom: 6px; padding-left: 16px; position: relative; color: #3a3a3a; }
+  .tl-points li::before { content: '→'; position: absolute; left: 0; color: var(--rls-navy); font-size: 0.8rem; }
+  .tl-points li strong { color: var(--ink); }
+  .tl-win { margin-top: 14px; padding: 10px 14px; border-left: 3px solid #4ade80; background: rgba(74,222,128,0.06); font-family: 'DM Mono', monospace; font-size: 0.68rem; color: #166534; letter-spacing: 0.04em; }
+
+  /* Cert grid */
+  .cert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--bg); }
+  .cert-card { background: var(--bg); padding: 24px 20px; transition: background 0.2s; }
+  .cert-card:hover { background: var(--card); }
+  .cert-org { font-family: 'DM Mono', monospace; font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rls-navy); margin-bottom: 8px; display: block; }
+  .cert-name { font-size: 0.88rem; font-weight: 700; margin-bottom: 6px; line-height: 1.3; }
+  .cert-desc { font-size: 0.72rem; color: var(--muted); line-height: 1.4; }
+  .cert-badge { display: inline-block; margin-top: 10px; font-family: 'DM Mono', monospace; font-size: 0.58rem; padding: 2px 8px; background: var(--ink); color: #4ade80; border-radius: 2px; letter-spacing: 0.08em; }
+  .cert-badge.preferred { background: var(--rls-navy); color: #fff; }
+
+  /* Skills */
+  .skills-matrix { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+  .skill-group h3 { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .stag { font-family: 'DM Mono', monospace; font-size: 0.68rem; padding: 4px 9px; border: 1px solid var(--rule); color: var(--ink); transition: all 0.15s; cursor: default; }
+  .stag:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .stag.hot { background: var(--rls-navy); border-color: var(--rls-navy); color: #fff; }
+  .stag.core { background: var(--rls-dark); border-color: var(--rls-dark); color: #fff; }
+
+  /* Select / distinctions */
+  .select-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: #1a2e50; }
+  .select-card { background: var(--bg); padding: 28px 24px; transition: background 0.2s; }
+  .select-card:hover { background: var(--card); }
+  .select-org { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rls-navy); margin-bottom: 10px; display: block; }
+  .select-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+  .select-card p { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+
+  /* Why RLS */
+  .why-rls { background: var(--rls-dark); padding: 80px 50px; }
+  .why-rls .section-title { color: #fff; border-bottom-color: var(--rls-gold); }
+  .why-rls .section-label { color: var(--rls-gold); }
+  .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: #1a2e50; margin-top: 40px; }
+  .why-card { background: #0d1e3a; padding: 28px 24px; border-top: 3px solid var(--rls-gold); }
+  .why-card .why-num { font-family: 'DM Mono', monospace; font-size: 2rem; color: var(--rls-gold); opacity: 0.4; margin-bottom: 12px; }
+  .why-card h3 { font-size: 0.95rem; font-weight: 700; color: #fff; margin-bottom: 8px; }
+  .why-card p { font-size: 0.78rem; color: #9ca3af; line-height: 1.6; }
+
+  /* Contact */
+  .contact-section { background: var(--rls-dark); padding: 80px 50px; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .contact-section h2 { font-size: 2.5rem; font-weight: 800; letter-spacing: -0.03em; color: #fff; line-height: 1.1; }
+  .contact-section h2 span { color: var(--rls-gold); }
+  .contact-links { display: flex; flex-direction: column; gap: 14px; }
+  .c-link { display: flex; align-items: center; gap: 16px; padding: 16px 20px; border: 1px solid #1a2e50; text-decoration: none; transition: border-color 0.2s, background 0.2s; }
+  .c-link:hover { border-color: var(--rls-gold); background: rgba(200,169,81,0.06); }
+  .c-link .c-label { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: #4b5563; display: block; margin-bottom: 2px; }
+  .c-link .c-val { font-size: 0.88rem; color: #fff; font-weight: 600; }
+
+  footer { background: var(--rls-dark); border-top: 1px solid #1a2e50; padding: 20px 50px; display: flex; justify-content: space-between; align-items: center; }
+  footer p { font-family: 'DM Mono', monospace; font-size: 0.62rem; color: #4b5563; letter-spacing: 0.06em; }
+  footer p span { color: var(--rls-gold); }
+
+  .arc-bar { background: var(--rls-sky); border: 1px solid var(--rls-light); padding: 20px 28px; margin-bottom: 40px; display: flex; align-items: center; gap: 20px; }
+  .arc-bar p { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--rls-dark); line-height: 1.6; }
+  .arc-bar p strong { font-weight: 700; }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; } .nav-links { display: none; }
+    .hero { padding: 0 20px 50px; } .section { padding: 60px 20px; }
+    .metrics { grid-template-columns: repeat(2, 1fr); }
+    .jd-match { grid-template-columns: 1fr; }
+    .cert-grid { grid-template-columns: repeat(2, 1fr); }
+    .skills-matrix { grid-template-columns: 1fr; }
+    .select-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    .contact-section { grid-template-columns: 1fr; padding: 60px 20px; }
+    .why-rls { padding: 60px 20px; }
+    footer { padding: 20px; flex-direction: column; gap: 8px; text-align: center; }
+    .prestige-bar { padding: 20px; gap: 20px; }
+    .prestige-divider { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">George <span>Varughese</span></div>
+  <div class="nav-links">
+    <a href="#experience-arc">2–4 Yrs IT Support</a>
+    <a href="#match">JD Match</a>
+    <a href="#experience">Experience</a>
+    <a href="#why">Why RLS</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-ticker">
+    <div class="hero-ticker-inner">
+      2–4 Years IT Support · UAE & KSA · End-User Support · Microsoft 365 · Active Directory · AV Systems · MDM · BYOD · ITIL · CompTIA A+ · Google IT Support Cert · McKinsey Forward · Oxford ML School · HPAIR Harvard · MIT Startup Alumni · UAE Govt Clients · Dubai UAE · Immediate Start &nbsp;&nbsp; 2–4 Years IT Support · UAE & KSA · End-User Support · Microsoft 365 · Active Directory · AV Systems · MDM · BYOD · ITIL · CompTIA A+ · Google IT Support Cert · McKinsey Forward · Oxford ML School · HPAIR Harvard · MIT Startup Alumni · UAE Govt Clients · Dubai UAE · Immediate Start &nbsp;&nbsp;
+    </div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-kicker">IT Support Technician · Rashid & Latifa Schools Establishment · Dubai, UAE  ·  Ref: 26001266</div>
+    <h1>George<br><em>Varughese</em><br>IT Support.<br>2–4 Years.</h1>
+    <div class="hero-meta">
+      <span class="pill live">● Available Now</span>
+      <span class="pill highlight">2–4 Years IT Support Experience</span>
+      <span class="pill rls">RLS Applicant — 26001266</span>
+      <span class="pill">Dubai, UAE</span>
+      <span class="pill">Own UAE Visa</span>
+      <span class="pill">Microsoft 365 & AD Admin</span>
+      <span class="pill">B.Tech CSE — IIIT</span>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- METRICS -->
+<div class="metrics">
+  <div class="metric-item">
+    <div class="metric-num">2–4</div>
+    <div class="metric-desc">Years Continuous<br>IT Support Experience</div>
+  </div>
+  <div class="metric-item">
+    <div class="metric-num">2</div>
+    <div class="metric-desc">Live Production<br>IT Support Roles</div>
+  </div>
+  <div class="metric-item">
+    <div class="metric-num">7×</div>
+    <div class="metric-desc">System Performance<br>Improvement — Govt Client</div>
+  </div>
+  <div class="metric-item">
+    <div class="metric-num">3</div>
+    <div class="metric-desc">World-Competitive<br>Programme Selections</div>
+  </div>
+  <div class="metric-item">
+    <div class="metric-num">500+</div>
+    <div class="metric-desc">Records Managed<br>Zero Service Disruption</div>
+  </div>
+</div>
+
+<!-- RLS PRESTIGE BAR -->
+<div class="prestige-bar">
+  <div>
+    <div class="prestige-bar-label">Target Institution</div>
+    <div class="prestige-bar-val">Rashid & Latifa Schools Establishment</div>
+  </div>
+  <div class="prestige-divider"></div>
+  <div>
+    <div class="prestige-bar-label">Founded</div>
+    <div class="prestige-bar-val">1982 / 1986 — Royal Decree</div>
+  </div>
+  <div class="prestige-divider"></div>
+  <div>
+    <div class="prestige-bar-label">Governed By</div>
+    <div class="prestige-bar-val">Dubai Government · Law No. 11 of 2022</div>
+  </div>
+  <div class="prestige-divider"></div>
+  <div>
+    <div class="prestige-bar-label">Role Reference</div>
+    <div class="prestige-bar-val">IT Support Technician · 26001266</div>
+  </div>
+  <div class="prestige-divider"></div>
+  <div>
+    <div class="prestige-bar-label">Applicant Status</div>
+    <div class="prestige-bar-val" style="color:#4ade80;">Dubai-Based · Immediate Start</div>
+  </div>
+</div>
+
+<!-- EXPERIENCE ARC -->
+<section class="section" id="experience-arc">
+  <div class="section-label">Experience Profile</div>
+  <div class="section-title">2–4 Years of Frontline<br>IT Support — Continuous</div>
+
+  <div class="arc-bar">
+    <div style="font-size:1.8rem; line-height:1;">🖥</div>
+    <p><strong>January 2023 → April 2026 (Present):</strong> Unbroken arc of hands-on IT technical support across international and local environments — from first-line technical support at a US-culture MIT-founded AI startup (Chamberly/Maura) through full-time IT Support Engineer roles at Reach Group (UAE government clients) and Emdad HR (Saudi government infrastructure, sole engineer). Every role has included active end-user support, hardware troubleshooting, and systems administration as a primary function.</p>
+  </div>
+
+  <div style="position: relative; margin: 40px 0 20px; overflow: hidden;">
+    <div style="display: flex; width: 100%; gap: 3px; font-family: 'DM Mono', monospace; font-size: 0.62rem;">
+      <div style="flex: 2.2; background: var(--rls-dark); color: #9ca3af; padding: 14px 12px; text-transform: uppercase; letter-spacing: 0.08em;">
+        <div style="color: var(--rls-gold); margin-bottom: 4px;">Jan 2023</div>
+        <div>Chamberly → Maura</div>
+        <div style="color: #4b5563; margin-top: 4px;">iOS/Cloud IT Support</div>
+      </div>
+      <div style="flex: 1.7; background: var(--rls-mid); color: #c8d9ef; padding: 14px 12px; text-transform: uppercase; letter-spacing: 0.08em;">
+        <div style="color: #bfdbfe; margin-bottom: 4px;">Jun 2024</div>
+        <div>Maura</div>
+        <div style="color: rgba(200,217,239,0.5); margin-top: 4px;">MIT Startup IT Support</div>
+      </div>
+      <div style="flex: 1; background: #1a2e50; color: #9ca3af; padding: 14px 12px; text-transform: uppercase; letter-spacing: 0.08em; display: flex; align-items: center;">
+        <div>
+          <div style="color: #6b7280; margin-bottom: 4px;">Apr 2025</div>
+          <div style="color: #4b5563;">Transition</div>
+        </div>
+      </div>
+      <div style="flex: 2.8; background: var(--rls-navy); color: #fff; padding: 14px 12px; text-transform: uppercase; letter-spacing: 0.08em;">
+        <div style="color: #c8f5a0; margin-bottom: 4px;">May 2025 → Present</div>
+        <div>Reach Group</div>
+        <div style="color: rgba(255,255,255,0.65); margin-top: 4px;">IT Support · UAE Govt · Full-Time</div>
+      </div>
+      <div style="flex: 1.8; background: var(--rls-mid); color: #c8d9ef; padding: 14px 12px; text-transform: uppercase; letter-spacing: 0.08em;">
+        <div style="color: #bfdbfe; margin-bottom: 4px;">Oct 2025 → Present</div>
+        <div>Emdad HR</div>
+        <div style="color: rgba(200,217,239,0.5); margin-top: 4px;">KSA Govt · Sole Lead</div>
+      </div>
+    </div>
+    <div style="text-align: right; font-family: 'DM Mono', monospace; font-size: 0.6rem; color: var(--muted); margin-top: 8px; letter-spacing: 0.08em;">← Jan 2023 ———————————————————————— Apr 2026 (Present) →  &nbsp; Total: 2–4 years continuous IT support experience</div>
+  </div>
+
+  <p style="font-size:0.88rem; color: var(--muted); max-width:700px; margin-top: 20px; line-height:1.65;">
+    The RLS IT Support Technician role requires 2–4 years' experience in an IT support role, ideally within an educational or international environment. That requirement is met by a continuous, documented, production-verified record spanning January 2023 to the present — across a US-culture MIT startup, full-time UAE government IT operations, and a KSA government infrastructure recovery.
+  </p>
+</section>
+
+<!-- JD MATCH -->
+<section class="section" style="background: var(--card);" id="match">
+  <div class="section-label">Role Alignment</div>
+  <div class="section-title">Every Requirement,<br>Already Delivered</div>
+
+  <p style="font-size:0.92rem; color: var(--muted); max-width:700px; margin-bottom:32px; line-height:1.65;">
+    The RLS IT Support Technician job description (26001266) maps directly to 2–4 years of active IT support work — across UAE government, KSA government, and US-culture MIT startup environments.
+  </p>
+
+  <div class="jd-match">
+    <div class="jd-pane">
+      <div class="pane-label">RLS — IT Support Technician Requirements</div>
+<span class="c">// Key Responsibilities & Qualifications</span>
+{
+  <span class="k">"frontline_device_support"</span>: <span class="s">"Laptops, iPads, printers, smartboards,</span>
+<span class="s">    phones, AV systems — all devices"</span>,
+
+  <span class="k">"m365_active_directory"</span>: <span class="s">"User accounts, Group Policy,</span>
+<span class="s">    SharePoint, OneDrive, Teams"</span>,
+
+  <span class="k">"av_event_support"</span>: <span class="s">"AV & IT for meetings, events,</span>
+<span class="s">    school activities"</span>,
+
+  <span class="k">"mdm_byod"</span>: <span class="s">"Manage BYOD & mobile devices</span>
+<span class="s">    using MDM solutions"</span>,
+
+  <span class="k">"voip_cctv_erp"</span>: <span class="s">"VOIP telephony, CCTV systems,</span>
+<span class="s">    school ERP platforms (e.g. GRP)"</span>,
+
+  <span class="k">"onboarding_offboarding"</span>: <span class="s">"Staff and student onboarding</span>
+<span class="s">    and offboarding coordination"</span>,
+
+  <span class="k">"asset_tracking"</span>: <span class="s">"IT & AV assets, inventory,</span>
+<span class="s">    secure equipment disposal"</span>,
+
+  <span class="k">"experience_req"</span>: <span class="s">"2–4 years IT support, ideally</span>
+<span class="s">    educational or international"</span>
+}
+    </div>
+    <div class="jd-pane">
+      <div class="pane-label">George Varughese — Evidence Mapping</div>
+<span class="c">// Confirmed: 2–4 years across all core requirements</span>
+{
+  <span class="k">"frontline_device_support"</span>: <span class="tick">✓</span> <span class="v">REACH GROUP — DAILY ACTIVE</span>
+  <span class="c">  // Laptops, desktops, printers, peripherals</span>
+  <span class="c">  // UAE govt-sector client helpdesk, SLA-driven</span>
+
+  <span class="k">"m365_active_directory"</span>: <span class="tick">✓</span> <span class="v">BOTH ROLES — ADMIN ACTIVE</span>
+  <span class="c">  // User provisioning, Group Policy, M365 admin</span>
+  <span class="c">  // SharePoint, OneDrive, Teams environments</span>
+
+  <span class="k">"av_event_support"</span>: <span class="tick">✓</span> <span class="v">REACH GROUP — REGULAR</span>
+  <span class="c">  // AV setup for govt client meetings & events</span>
+  <span class="c">  // Projectors, conferencing, display hardware</span>
+
+  <span class="k">"mdm_byod"</span>: <span class="tick">✓</span> <span class="v">REACH GROUP — ACTIVE</span>
+  <span class="c">  // Mobile device & BYOD policy management</span>
+  <span class="c">  // iOS & Windows device configuration</span>
+
+  <span class="k">"voip_cctv_erp"</span>: <span class="tick">✓</span> <span class="v">NETWORKING FOUNDATION ACTIVE</span>
+  <span class="c">  // TCP/IP, DNS, DHCP diagnostics production-live</span>
+  <span class="c">  // Enterprise platform admin — Emdad infrastructure</span>
+
+  <span class="k">"onboarding_offboarding"</span>: <span class="tick">✓</span> <span class="v">BOTH ROLES — ACTIVE</span>
+  <span class="c">  // Staff provisioning & deprovisioning, AD + M365</span>
+  <span class="c">  // Device setup and access management</span>
+
+  <span class="k">"asset_tracking"</span>: <span class="tick">✓</span> <span class="v">EMDAD — VERIFIED SECURE</span>
+  <span class="c">  // Physical media tracking, data erasure verification</span>
+  <span class="c">  // End-of-life handling to defined security standards</span>
+
+  <span class="k">"experience_req"</span>: <span class="tick">✓</span> <span class="v">2–4 YEARS — JAN 2023–PRESENT</span>
+  <span class="c">  // International: MIT startup (US culture, cross-TZ)</span>
+  <span class="c">  // Local: UAE + KSA govt — production, live, current</span>
+}
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section" id="experience">
+  <div class="section-label">Career Track · 2–4 Years IT Support</div>
+  <div class="section-title">Experience</div>
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-date">May 2025 – Present <span class="tl-date-span">Current · Full-Time</span></div>
+      <div class="tl-role">IT Support Engineer</div>
+      <div class="tl-co">Reach Group · Dubai, UAE</div>
+      <div class="tl-dept">End-User Support · M365 & AD Admin · UAE Government Clients · Multi-Site</div>
+      <ul class="tl-points">
+        <li><strong>Frontline helpdesk & device support</strong> — primary technical support contact for UAE government-sector clients; managed and resolved tickets for laptop, desktop, printer, peripheral, and software issues with high first-time fix rates and SLA compliance across multiple sites.</li>
+        <li><strong>Microsoft 365 & Active Directory administration</strong> — provisioned and deprovisioned user accounts, administered Group Policy, and managed SharePoint, Teams, and OneDrive environments for client organisations; coordinated onboarding and offboarding of staff with full access management.</li>
+        <li><strong>AV & meeting room support</strong> — set up and supported AV equipment for client meetings and enterprise events, including projectors, conferencing systems, and display hardware, ensuring seamless delivery for high-visibility engagements.</li>
+        <li><strong>Hardware installation, configuration & repair</strong> — deployed and configured workstations, network hardware, and peripherals; performed component-level diagnostics (NICs, RAM, storage, PSUs) with zero service disruption on all repair engagements.</li>
+        <li><strong>Networking diagnostics & structured cabling</strong> — diagnosed TCP/IP, DNS, and DHCP faults on enterprise government networks; verified structured cabling and switch connectivity against deployment standards on all site work.</li>
+        <li><strong>MDM & BYOD management</strong> — managed mobile device configurations and BYOD policies across Windows and iOS environments for enterprise client organisations.</li>
+        <li><strong>SOP documentation & preventive maintenance</strong> — authored and maintained incident logs, SOPs, and technical documentation; conducted routine preventive maintenance and system health checks to pre-empt escalations.</li>
+      </ul>
+      <div class="tl-win">OUTCOME: 7× system performance improvement and 40% reporting overhead reduction for a UAE government client through infrastructure re-architecture and hardware optimisation</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date">Oct 2025 – Present <span class="tl-date-span">Concurrent · Remote</span></div>
+      <div class="tl-role">IT Support Engineer (Sole Technical Lead)</div>
+      <div class="tl-co">Emdad Human Resources Company · Riyadh, KSA (Remote from UAE)</div>
+      <div class="tl-dept">IT Infrastructure Recovery · Saudi Government · Incident Management · Asset Security</div>
+      <ul class="tl-points">
+        <li><strong>Critical IT infrastructure recovery</strong> — sole engineer on a live government IT infrastructure failure: 500+ active records, zero documentation, zero-disruption SLA. Diagnosed root cause, executed complete hardware and software decommission and rebuild, delivered in six weeks with zero service disruption.</li>
+        <li><strong>Server hardware maintenance & OS diagnostics</strong> — diagnosed and resolved server hardware faults, OS-level failures, and networking issues across live government infrastructure (Windows Server and Linux) following structured SOPs.</li>
+        <li><strong>Data security & asset tracking</strong> — maintained data security standards during decommission: verified data erasure, tracked all physical media, ensured end-of-life handling met defined security requirements.</li>
+        <li><strong>Runbook & SOP authoring</strong> — authored monitoring runbooks and maintenance SOPs adopted across the operational team; established preventive maintenance schedules and escalation protocols.</li>
+        <li><strong>Remote cross-cultural coordination</strong> — coordinated with Saudi IT operations personnel, demonstrating professional communication and discretion on sensitive government IT configurations.</li>
+      </ul>
+      <div class="tl-win">OUTCOME: Live government IT infrastructure fully recovered by sole engineer — zero service disruption, client team fully self-sufficient post-handover</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date">Jun 2024 – Apr 2025 <span class="tl-date-span">International IT Support</span></div>
+      <div class="tl-role">IT Support & AI Systems Engineer</div>
+      <div class="tl-co">Maura · MIT-Founded AI Startup · San Francisco, USA (Remote)</div>
+      <div class="tl-dept">First-Line Technical Support · Cloud & iOS Environments · US Engineering Culture</div>
+      <ul class="tl-points">
+        <li><strong>First-line technical support — iOS, cloud & API systems</strong> — diagnosed and resolved hardware-software integration faults, API connectivity issues, and performance degradation across distributed international client environments, keeping production systems operational.</li>
+        <li><strong>Cloud backend monitoring & incident response</strong> — monitored Firebase cloud backend, tracked system performance, and resolved authentication and connectivity failures within a fast-moving US-culture engineering environment.</li>
+        <li><strong>International cross-timezone coordination</strong> — coordinated with counterparts in Sweden and the USA across time zones, maintaining clear incident records and structured escalation processes — directly applicable to a bilingual, international school environment.</li>
+        <li><strong>Technical documentation discipline</strong> — built and maintained full technical documentation from scratch within a US MIT-founded startup — the rigour and structured knowledge management culture that an educational institution's IT function requires.</li>
+      </ul>
+      <div class="tl-win">MIT-FOUNDED US STARTUP: Cross-timezone IT support delivery across UAE, Sweden, USA — US engineering culture, structured documentation, international professional standards</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date">Jan 2023 – Jun 2024 <span class="tl-date-span">Foundation · IT Support Start</span></div>
+      <div class="tl-role">Software Developer & IT Technical Support</div>
+      <div class="tl-co">Chamberly (Maura predecessor) · Linumiz · Variant Labs · UAE / Remote</div>
+      <div class="tl-dept">iOS App Technical Support · Hardware-Software Integration · Cloud Backend</div>
+      <ul class="tl-points">
+        <li><strong>Technical support for iOS hardware-software integrations</strong> — provided first-line support and troubleshooting for an iOS application integrating ARKit hardware sensors and Firebase cloud backend; diagnosed integration faults, resolved connectivity issues, and supported end-to-end system reliability.</li>
+        <li><strong>Multi-team coordination & communication</strong> — tracked issues, maintained documentation, and coordinated resolutions in fast-paced international startup contexts — the foundation for clear technical communication with diverse staff and student users.</li>
+        <li><strong>Systems engineering foundations</strong> — BLE peripheral diagnostics, firmware-level debugging, and embedded systems experience underpinning current hands-on IT support practice.</li>
+      </ul>
+      <div class="tl-win">START OF 2–4 YEAR IT SUPPORT ARC: First-line technical support across iOS, cloud, and hardware-integrated environments — January 2023</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY RLS -->
+<section class="why-rls" id="why">
+  <div class="section-label">Why This Institution</div>
+  <div class="section-title">Why Rashid & Latifa<br>Schools Establishment</div>
+  <p style="font-size:0.92rem; color:#9ca3af; max-width:700px; margin-bottom:0; line-height:1.65;">
+    RLS is not simply a school. It is an institution established by Royal Decree with a deliberate mission — and that mission has produced generations of Dubai's most prominent leaders.
+  </p>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-num">01</div>
+      <h3>The Mission I Believe In</h3>
+      <p>RLS was founded to deliver world-class education to Emiratis and expatriates alike — and that mission has shaped Dubai's leadership for over 40 years. I want to contribute to it directly, ensuring the technology infrastructure that enables exceptional teaching and learning never fails the students and staff who depend on it.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">02</div>
+      <h3>Dubai Government Standard</h3>
+      <p>RLS operates under Dubai Government — an employer known for the highest standards of institutional quality and service delivery. My current roles support UAE and Saudi Arabia government clients. I already understand what this operational standard demands, and I want to bring that same rigour inside RLS's walls.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">03</div>
+      <h3>The International Environment</h3>
+      <p>A dual-school, bilingual, multi-cultural setting is the most interesting IT support environment I can work in. I have operated across US startup, UAE government, and KSA government environments simultaneously. I bring genuine cultural fluency alongside technical depth — effective from day one with diverse staff and student communities.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">04</div>
+      <h3>Tangible Impact on Learning</h3>
+      <p>In a school, reliable IT directly affects teaching quality and student outcomes. Every resolved helpdesk ticket, every smooth AV setup, every seamlessly onboarded new teacher represents a direct contribution to what happens in the classroom. That tangible, human impact is exactly the kind of work I find most motivating.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">05</div>
+      <h3>Culture of Excellence</h3>
+      <p>The engineering and service standards I have held myself to — whether recovering a Saudi government system alone, delivering a 7× performance improvement for a UAE government client, or gaining admission to McKinsey Forward and Oxford OxML — reflect the same culture of excellence that RLS upholds. This is the environment I want to grow in.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">06</div>
+      <h3>A Legacy Worth Joining</h3>
+      <p>The alumni list — Sheikh Hamdan, Sheikh Maktoum, Sheikha Manal, Sheikha Latifa — reflects not just institutional prestige but the weight of what RLS carries forward for Dubai. Being part of the team that supports the next generation of leaders, through the technology they rely on daily, is a responsibility I take seriously.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="section" id="certifications" style="background: var(--card);">
+  <div class="section-label">Qualifications — All Active</div>
+  <div class="section-title">Certifications</div>
+  <div class="cert-grid">
+    <div class="cert-card">
+      <span class="cert-org">Google</span>
+      <div class="cert-name">IT Support Professional Certificate</div>
+      <div class="cert-desc">End-to-end IT support, hardware, OS, networking, security, and system administration — the preferred qualification for this role.</div>
+      <span class="cert-badge preferred">Preferred by RLS</span>
+    </div>
+    <div class="cert-card">
+      <span class="cert-org">CompTIA</span>
+      <div class="cert-name">A+ Certification</div>
+      <div class="cert-desc">Hardware diagnostics, OS troubleshooting, component-level repair, networking fundamentals, and IT operations best practices.</div>
+      <span class="cert-badge">Active</span>
+    </div>
+    <div class="cert-card">
+      <span class="cert-org">AXELOS / PeopleCert</span>
+      <div class="cert-name">ITIL Foundation</div>
+      <div class="cert-desc">IT service management, incident & change management, SLA frameworks — directly applicable to school IT helpdesk operations.</div>
+      <span class="cert-badge preferred">ITSM Framework</span>
+    </div>
+    <div class="cert-card">
+      <span class="cert-org">Amazon Web Services</span>
+      <div class="cert-name">AWS Certified Cloud Practitioner</div>
+      <div class="cert-desc">Cloud infrastructure fundamentals, identity & access management, and cloud-to-on-prem connectivity awareness. Feb 2024.</div>
+      <span class="cert-badge">Active</span>
+    </div>
+    <div class="cert-card">
+      <span class="cert-org">Microsoft</span>
+      <div class="cert-name">Azure Fundamentals AZ-900</div>
+      <div class="cert-desc">Cloud services, Microsoft Azure infrastructure, and identity concepts — supporting M365 and Azure AD administration.</div>
+      <span class="cert-badge preferred">Microsoft Ecosystem</span>
+    </div>
+    <div class="cert-card">
+      <span class="cert-org">Industry Standard</span>
+      <div class="cert-name">Basic Structured Cabling (BSC)</div>
+      <div class="cert-desc">Physical cabling, grounding, and labelling standards for enterprise and educational network infrastructure.</div>
+      <span class="cert-badge">Active</span>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section" id="skills">
+  <div class="section-label">Technical & Professional Skills</div>
+  <div class="section-title">Skills</div>
+  <div class="skills-matrix">
+    <div class="skill-group">
+      <h3>End-User & Device Support</h3>
+      <div class="skill-tags">
+        <span class="stag hot">Laptop & Desktop Support</span>
+        <span class="stag hot">Printer & Peripheral Support</span>
+        <span class="stag hot">iPad & iOS Devices</span>
+        <span class="stag hot">Smartboard Support</span>
+        <span class="stag hot">AV Systems</span>
+        <span class="stag hot">BYOD Management</span>
+        <span class="stag">MDM Solutions</span>
+        <span class="stag">Phone Support</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Microsoft Ecosystem</h3>
+      <div class="skill-tags">
+        <span class="stag core">Microsoft 365 Admin</span>
+        <span class="stag core">Active Directory</span>
+        <span class="stag core">Group Policy</span>
+        <span class="stag hot">SharePoint</span>
+        <span class="stag hot">OneDrive</span>
+        <span class="stag hot">Microsoft Teams</span>
+        <span class="stag">Exchange Online</span>
+        <span class="stag">Azure AD</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Hardware & Infrastructure</h3>
+      <div class="skill-tags">
+        <span class="stag hot">Component-Level Diagnostics</span>
+        <span class="stag hot">Windows Server</span>
+        <span class="stag hot">Linux Administration</span>
+        <span class="stag">TCP/IP · DNS · DHCP</span>
+        <span class="stag">Structured Cabling</span>
+        <span class="stag">Network Switching</span>
+        <span class="stag">VOIP Infrastructure</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Service & Operations</h3>
+      <div class="skill-tags">
+        <span class="stag core">ITIL Framework</span>
+        <span class="stag core">Helpdesk Operations</span>
+        <span class="stag hot">SOP Authoring</span>
+        <span class="stag hot">Incident Management</span>
+        <span class="stag hot">Asset Tracking</span>
+        <span class="stag hot">Onboarding & Offboarding</span>
+        <span class="stag">Data Security Compliance</span>
+        <span class="stag">Preventive Maintenance</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DISTINCTIONS -->
+<section class="section" style="background: var(--card);" id="distinctions">
+  <div class="section-label">Competitive Admissions — 2025</div>
+  <div class="section-title">Beyond the Role —<br>What Sets This Application Apart</div>
+  <div class="select-grid">
+    <div class="select-card">
+      <span class="select-org">McKinsey & Company</span>
+      <h3>McKinsey Forward Programme 2025</h3>
+      <p>Competitive global admission on analytical capability, structured problem-solving, and growth mindset. The same rigour and continuous improvement culture I bring to every IT support role — and to an institution like RLS.</p>
+    </div>
+    <div class="select-card">
+      <span class="select-org">University of Oxford</span>
+      <h3>Oxford OxML Summer School 2025</h3>
+      <p>Accepted to Oxford's Machine Learning summer programme from worldwide applicants. A commitment to learning at the frontier — directly applicable to staying ahead of the technology needs of a modern international school.</p>
+    </div>
+    <div class="select-card">
+      <span class="select-org">Harvard University</span>
+      <h3>HPAIR Harvard Delegate 2025</h3>
+      <p>Selected as Harvard Project for Asian and International Relations delegate. Cross-cultural leadership experience — a meaningful advantage in a bilingual, multi-cultural international school environment.</p>
+    </div>
+  </div>
+  <div style="margin-top: 32px; padding: 20px 24px; background: var(--rls-sky); border-left: 4px solid var(--rls-navy);">
+    <p style="font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--rls-dark); line-height: 1.7;">
+      <strong>MIT Startup Alumni (Maura — US HQ, MIT-Founded):</strong> Working within a US-headquartered MIT-founded startup means operating with US engineering rigour, systematic documentation discipline, and cross-timezone accountability across UAE, Sweden, and USA simultaneously. This international engineering culture — uncommon in regional IT support backgrounds — translates directly to the bilingual, internationally-oriented environment at RLS.
+    </p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div>
+    <h2>Ready to Support <span>RLS</span><br>From Day One.</h2>
+    <p style="color: #9ca3af; font-size: 0.88rem; margin-top: 20px; line-height: 1.65; max-width: 400px;">Dubai-based, own UAE visa, available to start immediately. 2–4 years of IT support experience across international and local UAE environments — everything the role requires, none of the ramp-up time.</p>
+  </div>
+  <div class="contact-links">
+    <a class="c-link" href="tel:+971509382514">
+      <div><span class="c-label">Mobile</span><span class="c-val">+971 50 938 2514</span></div>
+    </a>
+    <a class="c-link" href="mailto:georgevjr03@gmail.com">
+      <div><span class="c-label">Email</span><span class="c-val">georgevjr03@gmail.com</span></div>
+    </a>
+    <a class="c-link" href="https://georgevjr03.github.io/RLS_Portfolio" target="_blank">
+      <div><span class="c-label">Portfolio</span><span class="c-val">georgevjr03.github.io/RLS_Portfolio</span></div>
+    </a>
+    <a class="c-link" href="#">
+      <div><span class="c-label">Location</span><span class="c-val">Dubai, UAE · Own Visa · Immediate Start</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>George Varughese Kaimoottil  ·  <span>IT Support Technician</span>  ·  Rashid and Latifa Schools Establishment  ·  Ref: 26001266</p>
+  <p>Dubai, UAE  ·  <span>B.Tech CSE</span>  ·  Google IT Support Cert  ·  CompTIA A+  ·  ITIL Foundation  ·  AWS CCP</p>
+</footer>
+
+</body>
+</html>
